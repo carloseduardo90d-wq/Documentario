@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentário</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #05080d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+canvas {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  background: #000;
+}
+</style>
+</head>
+<body>
+<canvas id="video" width="1080" height="1920"></canvas>
+<script type="module">
+import { draw, FPS, TOTAL } from "./motor.js";
+
+const canvas = document.getElementById("video");
+const ctx = canvas.getContext("2d");
+let start = null;
+
+function play(timestamp) {
+  if (start === null) start = timestamp;
+  const frame = Math.floor((timestamp - start) / 1000 * FPS);
+
+  if (frame >= TOTAL) {
+    draw(ctx, TOTAL - 1);
+    return;
+  }
+
+  draw(ctx, frame);
+  requestAnimationFrame(play);
+}
+
+requestAnimationFrame(play);
+</script>
+</body>
+</html>
